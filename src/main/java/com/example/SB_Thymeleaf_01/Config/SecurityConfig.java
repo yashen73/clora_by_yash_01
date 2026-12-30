@@ -143,9 +143,9 @@ public class SecurityConfig {
                         //for Developers
                         .requestMatchers(
                                 "/dev/item/addProductsasDevops",
-                                "/dev/item/addImagesForThumbnailAsDevops"
-//                                "/dev/item/addImagesForDetailsAsDevops",
-//                                "/dev/item/addingStockAsDevops"
+                                "/dev/item/addImagesForThumbnailAsDevops",
+                                "/dev/item/addImagesForDetailsAsDevops",
+                                "/dev/item/addingStockAsDevops"
                         )
                         .permitAll()
 

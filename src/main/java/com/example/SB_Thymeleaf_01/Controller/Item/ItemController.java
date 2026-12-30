@@ -32,10 +32,10 @@ public class ItemController {
         //Save Trending items Send from JS
         @PostMapping("/addProductOnTrendingItems")
         public ResponseEntity<String> addProductOnTrendingItems(@RequestPart("addingDTO") Availableitems availbleItems,
-                                                                @RequestParam ("fileForThumbnailImg") MultipartFile thumbnailImg,
+                                                                @RequestParam("fileForThumbnailImg") MultipartFile thumbnailImg,
                                                                 @RequestParam("fileForDetailImg1") MultipartFile detailimg1,
                                                                 @RequestParam("fileForDetailImg2") MultipartFile detailimg2) {
-            System.out.println("\n\n"+ "<<<< ITEM CONTROLLER >>>> addProductOnTrendingItems is called..." +availbleItems+"\n"+thumbnailImg + "\n" + detailimg1 + "\n"+detailimg2);//Show the item sends from JS
+            System.out.println("\n\n" + "<<<< ITEM CONTROLLER >>>> addProductOnTrendingItems is called..." + availbleItems + "\n" + thumbnailImg + "\n" + detailimg1 + "\n" + detailimg2);//Show the item sends from JS
 
             try{
                 String ResponsToSave = itemsService.SaveItem(availbleItems, thumbnailImg, detailimg1, detailimg2);    //calling ItemsService.class to save items
