@@ -14,244 +14,718 @@
     <link rel="stylesheet" href="/css/admin_portal/SidePanel.css">
 </head>
 <body>
-    <div class="container-fluid v">
+<div class="container-fluid ">
 
-        <div class="row vh-100 side-panel-area" style="margin-left: 0%;">
-            <div class="col-md-3">
-                
-                <div class="side-panel">
-                    <div class="header">
+    <div class="row vh-100 side-panel-area" style="margin-left: 0%;">
+        <div class="col-md-3 side-panel-column">
 
-                        <h1 class="h2">Admin Portal</h1>
-                        <div class="admin-details">
-                            <span class="name" th:text="${username}">Yashen Kavishka</span>
-                            <span class="status-active" id="status-active"> Active</span>
-                            <span class="status-disabled" id="status-disabled"> Disabled</span>
-                        </div>
-                        <hr>
+            <div class="side-panel">
+                <div class="header">
+
+                    <h1 class="h2">Admin Portal</h1>
+                    <div class="admin-details">
+                        <span class="name">Yashen Kavishka</span>
+                        <span class="status-active" id="status-active"> Active</span>
+                        <span class="status-disabled" id="status-disabled"> Disabled</span>
                     </div>
-                    <div class="body">
-                        <div class="menu">
-                            <div class="items" onclick="window.location.href='AdminDashboard'">Dashboard</div> <hr class="items-line">
-                            <div class="items" onclick="window.location.href='Customers'">Customers</div> <hr class="items-line">
-                            <div class="items" onclick="window.location.href='#'" style="background: linear-gradient(180deg, #ffffff24 20%, #ebebeb 100%);">Items</div> <hr class="items-line">
-                            <div class="items" onclick="window.location.href='Orders'">Orders</div> <hr class="items-line">
-                            <div class="items" onclick="window.location.href='CompanyDetails'">Company Details</div> <hr class="items-line">
-                            <div class="items" onclick="window.location.href='Admins'">Admins</div> <hr class="items-line">
-                        </div>
-                    </div>  
-                    <div class="footer">
-                        <div class="clora">
-                            CLORA
-                        </div>
-                    </div>                 
+                    <hr>
                 </div>
-
+                <div class="body">
+                    <div class="menu">
+                        <div class="items" onclick="window.location.href='Dashboard.html'">Dashboard</div> <hr class="items-line">
+                        <div class="items" onclick="window.location.href='Customers.html'">Customers</div> <hr class="items-line">
+                        <div class="items active" onclick="window.location.href='#'" style="background: linear-gradient(180deg, #ffffff24 20%, #ebebeb 100%);">Items</div> <hr class="items-line">
+                        <div class="items" onclick="window.location.href='Orders.html'">Orders</div> <hr class="items-line">
+                        <div class="items" onclick="window.location.href='CompanyDetails.html'">Company Details</div> <hr class="items-line">
+                        <div class="items" onclick="window.location.href='Admins.html'">Admins</div> <hr class="items-line">
+                    </div>
+                </div>
+                <div class="footer">
+                    <div class="clora">
+                        CLORA
+                    </div>
+                </div>
             </div>
 
-            <div class="col-md-9" style="background-color: rgb(253, 253, 253);">
-            
-                <div class="container p-3">
-                    <div class="topic"><h2>Items in Database</h2> </div>
+        </div>
 
-                    <div class="row first-row">
-                        <div class="col-md-2 btn button" id="availablBtn">Avaible</div>
-                        <div class="col-md-2 btn button" id="outofStockBtn">Out of Stock</div>
-                        <div class="col-md-5"></div>
-                        <div class="col-md-2 btn button1" onclick="openItemInsertForm()"><i class="bi bi-plus-lg"></i>Insert</div>
+        <div class="col-md-9" style="background-color: rgb(253, 253, 253);">
+
+            <div class="container p-3">
+                <div class="topic"><h2>Items in Database</h2> </div>
+
+                <div class="row first-row">
+                    <button type="button" class="col-md-2 btn button active" id="items" aria-pressed="true" aria-controls="items-table">Items</button>
+                    <button type="button" class="col-md-2 btn button" id="thumbnails" aria-pressed="false" aria-controls="thumbnails-table">Thumbnails</button>
+                    <button type="button" class="col-md-2 btn button" id="stocks" aria-pressed="false" aria-controls="stocks-table">Stocks</button>
+                    <div class="col-md-4"></div>
+                    <button type="button" class="col-md-2 btn button1" onclick="openItemInsertForm()"><i class="bi bi-plus-lg"></i>Insert</button>
+                    <div class="col-md-1 btn refresh-button"><i class="bi bi-arrow-clockwise"></i></div>
+                </div>
+
+                <div class="insert-backdrop" id="insert-backdrop" hidden onclick="closeItemInsertForm()"></div>
+
+                <div class="row second-row insert-window" id="second-row" role="dialog" aria-modal="true" aria-labelledby="item-insert-title" aria-hidden="true">
+                    <button type="button" class="insert-window-close" aria-label="Close insert item form" onclick="closeItemInsertForm()"><i class="bi bi-x-lg"></i></button>
+                    <div class="container item-insert-form-container">
+                        <h4 id="item-insert-title">Insert Item</h4>
+
+                        <form class="row g-3 needs-validation item-insert-form" id="" novalidate>
+
+                            <div class="col-md-4 position-relative">
+                                <label for="validationTooltip01" class="form-label">Serial no</label>
+                                <input type="text" class="form-control" id="validationTooltip01" value="" placeholder="10E34vc5" required>
+                                <div class="valid-tooltip">
+                                    Looks good!
+                                </div>
+                            </div>
+                            <div class="col-md-4 position-relative">
+                                <label for="validationTooltip02" class="form-label">Suplier name</label>
+                                <select class="form-select" aria-label="Default select example">
+                                    <option selected>Open & select supplier</option>
+                                    <option value="1">Anupa</option>
+                                    <option value="2">Yashen</option>
+                                    <option value="3">Oshan</option>
+                                </select>
+                                <!--<label for="validationTooltip02" class="form-label">Last name</label>
+                                    <input type="text" class="form-control" id="validationTooltip02" value="Otto" required>
+                                    <div class="valid-tooltip">
+                                    Looks good!
+                                    </div>-->
+                            </div>
+                            <div class="col-md-2 position-relative">
+                                <label for="validationTooltip01" class="form-label">Brand Id</label>
+                                <input type="text" class="form-control" id="validationTooltip01" value="" placeholder="2c" required>
+                                <div class="valid-tooltip">
+                                    Looks good!
+                                </div>
+                            </div>
+                            <div class="col-md-6 position-relative">
+                                <label for="validationTooltip03" class="form-label">Description</label>
+                                <input type="text" class="form-control" placeholder="Men's shirt with linen fabric" id="validationTooltip03" required>
+                                <div class="invalid-tooltip">
+                                    Please provide a valid description.
+                                </div>
+                            </div>
+                            <div class="col-md-4 position-relative">
+                                <label for="validationTooltip02" class="form-label">Category</label>
+                                <select class="form-select" aria-label="Default select example">
+                                    <option selected>Open & select supplier</option>
+                                    <option value="1">Tshirt</option>
+                                    <option value="2">Shirt</option>
+                                    <option value="3">Short</option>
+                                    <option value="4">Trouser</option>
+                                    <option value="5">Denim</option>
+                                    <option value="6">Kids wear</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3 position-relative">
+                                <label for="validationTooltip05" class="form-label">Unit Price</label>
+                                <input type="text" class="form-control" id="validationTooltip05" required>
+                                <div class="invalid-tooltip">
+                                    Please provide a unit price.
+                                </div>
+                            </div>
+                            <div class="col-md-2 position-relative">
+                                <label for="validationTooltip01" class="form-label">Quantity</label>
+                                <input type="text" class="form-control" id="validationTooltip01" value="" placeholder="30" required>
+                                <div class="valid-tooltip">
+                                    Looks good!
+                                </div>
+                            </div>
+                            <div class="col-md-2 position-relative">
+                                <label for="validationTooltip01" class="form-label">Sold Count</label>
+                                <input type="text" class="form-control" id="item-quantity" value="" placeholder="30" required>
+                                <div class="valid-tooltip">
+                                    Looks good!
+                                </div>
+                            </div>
+                            <h5>Thumbnail image</h5>
+                            <div class="col-md-4 position-relative">
+                                <label for="validationTooltipUsername" class="form-label">Img Name</label>
+                                <div class="input-group has-validation">
+                                    <span class="input-group-text" id="validationTooltipUsernamePrepend"
+                                          Img Name
+                                          image.png
+                                          State
+                                          Choose...
+                                          Zip><i class="bi bi-image-alt"></i></span>
+                                    <input type="text" class="form-control" id="validationTooltipUsername" aria-describedby="validationTooltipUsernamePrepend" placeholder="image.png" required>
+                                    <div class="invalid-tooltip">
+                                        Please choose a unique and valid image name.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-5 position-relative">
+                                <label for="validationTooltip04" class="form-label">Image</label>
+                                <div class="input-group mb-3">
+                                    <input type="file" class="form-control" id="inputGroupFile02" accept="image/*" required>
+                                    <label class="input-group-text" for="inputGroupFile02Upload"></label>
+                                </div>
+                                <img class="image-preview" alt="Selected thumbnail preview">
+                                <div class="invalid-tooltip">
+                                    Please select a valid state.
+                                </div>
+                            </div>
+
+                            <h5>Detail Image</h5>
+                            <div class="col-md-4 position-relative">
+                                <label for="validationTooltipUsername" class="form-label">Img Name 01</label>
+                                <div class="input-group has-validation">
+                                    <span class="input-group-text" id="validationTooltipUsernamePrepend"
+                                          Img Name
+                                          image.png
+                                          State
+                                          Choose...
+                                          Zip><i class="bi bi-image-alt"></i></span>
+                                    <input type="text" class="form-control" id="validationTooltipUsername" aria-describedby="validationTooltipUsernamePrepend" placeholder="image.png" required>
+                                    <div class="invalid-tooltip">
+                                        Please choose a unique and valid image name.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-5 position-relative">
+                                <label for="validationTooltip04" class="form-label">Image 01</label>
+                                <div class="input-group mb-3">
+                                    <input type="file" class="form-control" id="inputGroupFile02" accept="image/*" required>
+                                    <label class="input-group-text" for="inputGroupFile02Upload"></label>
+                                </div>
+                                <img class="image-preview" alt="Selected detail image 1 preview">
+                                <div class="invalid-tooltip">
+                                    Please select a valid state.
+                                </div>
+                            </div>
+                            <div class="col-md-4 position-relative">
+                                <label for="validationTooltipUsername" class="form-label">Img Name 02</label>
+                                <div class="input-group has-validation">
+                                    <span class="input-group-text" id="validationTooltipUsernamePrepend"
+                                          Img Name
+                                          image.png
+                                          State
+                                          Choose...
+                                          Zip><i class="bi bi-image-alt"></i></span>
+                                    <input type="text" class="form-control" id="validationTooltipUsername" aria-describedby="validationTooltipUsernamePrepend" placeholder="image.png" required>
+                                    <div class="invalid-tooltip">
+                                        Please choose a unique and valid image name.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-5 position-relative">
+                                <label for="validationTooltip04" class="form-label">Image 02</label>
+                                <div class="input-group mb-3">
+                                    <input type="file" class="form-control" id="inputGroupFile02" accept="image/*" required>
+                                    <label class="input-group-text" for="inputGroupFile02Upload"></label>
+                                </div>
+                                <img class="image-preview" alt="Selected detail image 2 preview">
+                                <div class="invalid-tooltip">
+                                    Please select a valid state.
+                                </div>
+                            </div>
+
+                            <div class="col-10 submission-result" id="submission-result-insert-item">
+                                <div class="message" id="submission-message-insert-item"></div>
+                            </div>
+
+                            <div class="col-12">
+                                <button class="btn btn-primary" type="submit">Insert Item</button>
+                            </div>
+
+                        </form>
                     </div>
-                    <div class="row second-row" id="second-row">
-                        <i class="bi bi-x-octagon" onclick="closeItemInsertForm()"></i>
-                        <div class="container">
-                            <h4>Insert Item</h4>
+                </div>
 
-                            <form class="row g-3 needs-validation item-insert-form" id="item-insert-form" novalidate>
+                <div class="row second-row insert-window" id="thumbnail-insert-window" role="dialog" aria-modal="true" aria-labelledby="thumbnail-insert-title" aria-hidden="true">
+                    <button type="button" class="insert-window-close" aria-label="Close add thumbnail form" onclick="closeItemInsertForm()"><i class="bi bi-x-lg"></i></button>
+                    <div class="container item-insert-form-container">
+                        <h4 id="thumbnail-insert-title">Add Thumbnail</h4>
+                        <form class="row g-3 item-insert-form" id="insert-thumbnail-form">
+                            <div class="col-md-6 position-relative">
+                                <label for="insert-thumbnail-sku" class="form-label">SKU</label>
+                                <input type="text" class="form-control" id="insert-thumbnail-sku" required>
+                            </div>
+                            <div class="col-md-6 position-relative">
+                                <label for="insert-thumbnail-row-price" class="form-label">Row Price</label>
+                                <input type="number" class="form-control" id="insert-thumbnail-row-price" min="0" step="0.01" required>
+                            </div>
+                            <div class="col-md-6 position-relative">
+                                <label for="insert-thumbnail-discount" class="form-label">Discount (%)</label>
+                                <input type="number" class="form-control" id="thumbnail-insert-discount" min="0" max="100" step="0.01" required>
+                            </div>
+                            <div class="col-md-6 position-relative">
+                                <label for="insert-thumbnail-discounted-price" class="form-label">Discounted Price</label>
+                                <input type="number" class="form-control" id="insert-thumbnail-discounted-price" min="0" step="0.01" required>
+                            </div>
+                            <div class="col-md-6 position-relative">
+                                <label for="insert-thumbnail-available-count" class="form-label">Available Count</label>
+                                <input type="number" class="form-control" id="insert-thumbnail-available-count" min="0" step="1" required>
+                            </div>
+                            <div class="col-md-6 position-relative">
+                                <label for="insert-thumbnail-sold-count" class="form-label">Sold Count</label>
+                                <input type="number" class="form-control" id="insert-thumbnail-sold-count" min="0" step="1" required>
+                            </div>
+                            <div class="col-md-6 position-relative">
+                                <label for="insert-thumbnail-views" class="form-label">Number of Views</label>
+                                <input type="number" class="form-control" id="insert-thumbnail-views" min="0" step="1" required>
+                            </div>
+                            <div class="col-md-6 position-relative">
+                                <label for="insert-thumbnail-reviews" class="form-label">Reviews</label>
+                                <input type="number" class="form-control" id="insert-thumbnail-reviews" min="0" step="1" required>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="insert-thumbnail-is-active" checked>
+                                    <label class="form-check-label" for="insert-thumbnail-is-active">Is Active</label>
+                                </div>
+                            </div>
+                            <div class="col-10 submission-result" id="submission-result-insert-thumbnail">
+                                <div class="message" id="submission-message-insert-thumbnail"></div>
+                            </div>
+                            <div class="col-12 d-flex justify-content-end gap-2">
+                                <button type="button" class="btn btn-outline-secondary" onclick="closeItemInsertForm()">Cancel</button>
+                                <button type="submit" class="btn btn-primary">Add Thumbnail</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
 
-                                <div class="col-md-4 position-relative">
-                                    <label for="validationTooltip01" class="form-label">Serial no</label>
-                                    <input type="text" class="form-control" id="validationTooltip01" value="" placeholder="10E34vc5" required>
-                                    <div class="valid-tooltip">
-                                        Looks good!
-                                    </div>
-                                </div>
-                                <div class="col-md-4 position-relative">
-                                    <label for="validationTooltip02" class="form-label">Suplier name</label>
-                                    <select class="form-select" aria-label="Default select example">
-                                        <option selected>Open & select supplier</option>
-                                        <option value="1">Anupa</option>
-                                        <option value="2">Yashen</option>
-                                        <option value="3">Oshan</option>
-                                    </select>
-                                    <!--<label for="validationTooltip02" class="form-label">Last name</label>
-                                        <input type="text" class="form-control" id="validationTooltip02" value="Otto" required>
-                                        <div class="valid-tooltip">
-                                        Looks good!
-                                        </div>-->
-                                </div>
-                                <div class="col-md-2 position-relative">
-                                    <label for="validationTooltip01" class="form-label">Brand Id</label>
-                                    <input type="text" class="form-control" id="brand-item-id" value="" placeholder="2c" required>
-                                    <div class="valid-tooltip">
-                                        Looks good!
-                                    </div>
-                                </div>
-                                <div class="col-md-6 position-relative">
-                                    <label for="validationTooltip03" class="form-label">Description</label>
-                                    <input type="text" class="form-control" placeholder="Men's shirt with linen fabric" id="item-name" required>
-                                    <div class="invalid-tooltip">
-                                        Please provide a valid description.
-                                    </div>
-                                </div>
-                                <div class="col-md-4 position-relative">
-                                    <label for="validationTooltip02" class="form-label">Category</label>
-                                    <select class="form-select" aria-label="Default select example">
-                                        <option selected>Open & select supplier</option>
-                                        <option value="1">Tshirt</option>
-                                        <option value="2">Shirt</option>
-                                        <option value="3">Short</option>
-                                        <option value="4">Trouser</option>
-                                        <option value="5">Denim</option>
-                                        <option value="6">Kids wear</option>
-                                    </select>
-                                </div>
-                                <div class="col-md-3 position-relative">
-                                    <label for="validationTooltip05" class="form-label">Unit Price</label>
-                                    <input type="text" class="form-control" id="item-price" required>
-                                    <div class="invalid-tooltip">
-                                        Please provide a unit price.
-                                    </div>
-                                </div>
-                                <div class="col-md-2 position-relative">
-                                    <label for="validationTooltip01" class="form-label">Quantity</label>
-                                    <input type="text" class="form-control" id="item-quantity" value="" placeholder="30" required>
-                                    <div class="valid-tooltip">
-                                        Looks good!
-                                    </div>
-                                </div>
-                                <div class="col-md-2 position-relative">
-                                    <label for="validationTooltip01" class="form-label">Sold Count</label>
-                                    <input type="text" class="form-control" id="item-sold-count" value="" placeholder="30" required>
-                                    <div class="valid-tooltip">
-                                        Looks good!
-                                    </div>
-                                </div>
-                                <h5>Thumbnail image</h5>
-                                <div class="col-md-4 position-relative">
-                                    <label for="validationTooltipUsername" class="form-label">Img Name</label>
-                                    <div class="input-group has-validation">
-                                    <span class="input-group-text" id="validationTooltipUsernamePrepend"
-                                          Img Name
-                                          image.png
-                                          State
-                                          Choose...
-                                          Zip><i class="bi bi-image-alt"></i></span>
-                                        <input type="text" class="form-control" id="thumbnail-img-name" aria-describedby="validationTooltipUsernamePrepend" placeholder="image.png" required>
-                                        <div class="invalid-tooltip">
-                                            Please choose a unique and valid image name.
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-md-5 position-relative">
-                                    <label for="validationTooltip04" class="form-label">Image</label>
-                                    <div class="input-group mb-3">
-                                        <input type="file" class="form-control" id="thumbnail-img" required>
-                                        <label class="input-group-text" for="inputGroupFile02Upload"></label>
-                                    </div>
-                                    <img class="image-preview" alt="Selected thumbnail preview">
-                                    <div class="invalid-tooltip">
-                                        Please select a valid state.
-                                    </div>
-                                </div>
+                <div class="row second-row insert-window" id="stock-insert-window" role="dialog" aria-modal="true" aria-labelledby="stock-insert-title" aria-hidden="true">
+                    <button type="button" class="insert-window-close" aria-label="Close insert stock form" onclick="closeItemInsertForm()"><i class="bi bi-x-lg"></i></button>
+                    <div class="container item-insert-form-container">
+                        <h4 id="stock-insert-title">Insert Stock</h4>
+                        <form class="row g-3 item-insert-form" id="insert-stock-form">
+                            <div class="col-md-6 position-relative">
+                                <label for="insert-stock-sku" class="form-label">SKU</label>
+                                <input type="text" class="form-control" id="insert-stock-sku" required>
+                            </div>
+                            <div class="col-md-6 position-relative">
+                                <label for="insert-stock-units-per-pack" class="form-label">Units per Pack</label>
+                                <input type="number" class="form-control" id="insert-stock-units-per-pack" min="1" step="1" required>
+                            </div>
+                            <div class="col-md-6 position-relative">
+                                <label for="insert-stock-number-of-packs" class="form-label">Number of Packs</label>
+                                <input type="number" class="form-control" id="insert-stock-number-of-packs" min="0" step="1" required>
+                            </div>
+                            <div class="col-md-6 position-relative">
+                                <label for="insert-stock-pack-price" class="form-label">Price per Pack</label>
+                                <input type="number" class="form-control" id="insert-stock-pack-price" min="0" step="0.01" required>
+                            </div>
+                            <div class="col-md-6 position-relative">
+                                <label for="insert-stock-discount" class="form-label">Discount (%)</label>
+                                <input type="number" class="form-control" id="insert-stock-discount" min="0" max="100" step="0.01" required>
+                            </div>
+                            <div class="col-md-6 position-relative">
+                                <label for="insert-stock-discounted-price" class="form-label">Discounted Price</label>
+                                <input type="number" class="form-control" id="insert-stock-discounted-price" min="0" step="0.01" required>
+                            </div>
+                            <div class="col-12 position-relative">
+                                <label for="insert-stock-description" class="form-label">Description</label>
+                                <textarea class="form-control" id="insert-stock-description" rows="3" required></textarea>
+                            </div>
+                            <div class="col-10 submission-result" id="submission-result-insert-stock">
+                                <div class="message" id="submission-message-insert-stock"></div>
+                            </div>
+                            <div class="col-12 d-flex justify-content-end gap-2">
+                                <button type="button" class="btn btn-outline-secondary" onclick="closeItemInsertForm()">Cancel</button>
+                                <button type="submit" class="btn btn-primary">Add Stock</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
 
-                                <h5>Detail Image</h5>
-                                <div class="col-md-4 position-relative">
-                                    <label for="validationTooltipUsername" class="form-label">Img Name 01</label>
-                                    <div class="input-group has-validation">
-                                    <span class="input-group-text" id="validationTooltipUsernamePrepend"
-                                          Img Name
-                                          image.png
-                                          State
-                                          Choose...
-                                          Zip><i class="bi bi-image-alt"></i></span>
-                                        <input type="text" class="form-control" id="detail-img01-name" aria-describedby="validationTooltipUsernamePrepend" placeholder="image.png" required>
-                                        <div class="invalid-tooltip">
-                                            Please choose a unique and valid image name.
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-md-5 position-relative">
-                                    <label for="validationTooltip04" class="form-label">Image 01</label>
-                                    <div class="input-group mb-3">
-                                        <input type="file" class="form-control" id="detail-img01" required>
-                                        <label class="input-group-text" for="inputGroupFile02Upload"></label>
-                                    </div>
-                                    <img class="image-preview" alt="Selected detail image 1 preview">
-                                    <div class="invalid-tooltip">
-                                        Please select a valid state.
-                                    </div>
-                                </div>
-                                <div class="col-md-4 position-relative">
-                                    <label for="validationTooltipUsername" class="form-label">Img Name 02</label>
-                                    <div class="input-group has-validation">
-                                    <span class="input-group-text" id="detail-img02-name"
-                                          Img Name
-                                          image.png
-                                          State
-                                          Choose...
-                                          Zip><i class="bi bi-image-alt"></i></span>
-                                        <input type="text" class="form-control" id="validationTooltipUsername" aria-describedby="validationTooltipUsernamePrepend" placeholder="image.png" required>
-                                        <div class="invalid-tooltip">
-                                            Please choose a unique and valid image name.
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-md-5 position-relative">
-                                    <label for="validationTooltip04" class="form-label">Image 02</label>
-                                    <div class="input-group mb-3">
-                                        <input type="file" class="form-control" id="detail-img02" required>
-                                        <label class="input-group-text" for="inputGroupFile02Upload"></label>
-                                    </div>
-                                    <img class="image-preview" alt="Selected detail image 1 preview">
-                                    <div class="invalid-tooltip">
-                                        Please select a valid state.
-                                    </div>
-                                </div>
+                <div class="row third-row" id="third-row">
+                    <i class="bi bi-x-octagon" onclick="closeItemEditForm()"></i>
+                    <div class="container ">
+                        <h4>View Item</h4>
 
-                                <div class="submit-result" id="submit-result">
-                                    <div class="message" id="messageforAddingItem"></div>
-                                </div>
+                        <div class="row button-area">
+                            <div class="col-md-2 buttons analytics">
+                                Analytics
+                            </div>
+                            <div class="col-md-2 buttons detail">
+                                Sup Details
+                            </div>
+                            <div class="col-md-2 buttons edit" id="edit-button" onclick ="permissiontoEdit()" >
+                                Edit
+                            </div>
+                            <div class="col-md-2 buttons remove" onclick="confirmRemoveAlertOpen()">
+                                <div class="">Remove</div>
+                            </div>
 
-                                <div class="col-12">
-                                    <button class="btn btn-primary" type="submit">Insert</button>
-                                </div>
-
-                            </form>
                         </div>
-                    </div>
 
-                    <div class="container item-table">
+                        <div class="container remove-confirm-alert" id="remove-confirm-alert">
+                            Are you sure to remove  ?
+                            <div class="row">
+                                <div class="col answer no" onclick="confirmRemoveAlertClose()">No <i class="bi bi-x-lg"></i></div>
+                                <div class="col answer yes">Yes <i class="bi bi-trash3"></i></div>
+                            </div>
+                        </div>
+
+                        <form class="row g-3 needs-validation item-insert-form" novalidate>
+
+                            <div class="col-md-4 position-relative">
+                                <label for="validationTooltip01" class="form-label">Serial no</label>
+                                <input type="text" class="form-control" id="sku" value="20" placeholder="10E34vc5" required>
+                                <div class="valid-tooltip">
+                                    Looks good!
+                                </div>
+                            </div>
+                            <div class="col-md-4 position-relative">
+                                <label for="validationTooltip02" class="form-label">Suplier name</label>
+                                <select class="form-select" value="" id="supplier" aria-label="Default select example" >
+                                    <option selected>Open & select supplier</option>
+                                    <option value="1">Anupa</option>
+                                    <option value="2">Yashen</option>
+                                    <option value="3">Oshan</option>
+                                </select>
+                                <!--<label for="validationTooltip02" class="form-label">Last name</label>
+                                    <input type="text" class="form-control" id="validationTooltip02" value="Otto" required>
+                                    <div class="valid-tooltip">
+                                    Looks good!
+                                    </div>-->
+                            </div>
+                            <div class="col-md-2 position-relative">
+                                <label for="validationTooltip01" class="form-label">Brand Id</label>
+                                <input type="text" class="form-control" id="brand-id" value="brand-001" placeholder="2c"  required>
+                                <div class="valid-tooltip">
+                                    Looks good!
+                                </div>
+                            </div>
+                            <div class="col-md-6 position-relative">
+                                <label for="validationTooltip03" class="form-label">Description</label>
+                                <input type="text" class="form-control" placeholder="Men's shirt with linen fabric" id="description" required>
+                                <div class="invalid-tooltip">
+                                    Please provide a valid description.
+                                </div>
+                            </div>
+                            <div class="col-md-4 position-relative">
+                                <label for="validationTooltip02" class="form-label">Category</label>
+                                <select class="form-select" id="category" aria-label="Default select example" >
+                                    <option selected>Open & select supplier</option>
+                                    <option value="1">Tshirt</option>
+                                    <option value="2">Shirt</option>
+                                    <option value="3">Short</option>
+                                    <option value="4">Trouser</option>
+                                    <option value="5">Denim</option>
+                                    <option value="6">Kids wear</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3 position-relative">
+                                <label for="validationTooltip05" class="form-label">Unit Price</label>
+                                <input type="text" class="form-control" id="unit-price" value="40" required>
+                                <div class="invalid-tooltip">
+                                    Please provide a unit price.
+                                </div>
+                            </div>
+                            <div class="col-md-2 position-relative">
+                                <label for="validationTooltip01" class="form-label">Quantity</label>
+                                <input type="text" class="form-control" id="quantity" value="" placeholder="30"  required>
+                                <div class="valid-tooltip">
+                                    Looks good!
+                                </div>
+                            </div>
+                            <div class="col-md-2 position-relative">
+                                <label for="validationTooltip01" class="form-label">Sold Count</label>
+                                <input type="text" class="form-control" id="sold-count" value="" placeholder="30"  required>
+                                <div class="valid-tooltip">
+                                    Looks good!
+                                </div>
+                            </div>
+                            <h5>Discount & Tax image</h5>
+                            <div class="col-md-4 position-relative">
+                                <label for="validationTooltipUsername" class="form-label">Discount percentage %</label>
+                                <div class="input-group has-validation">
+                                    <input type="text" class="form-control" id="discount" aria-describedby="validationTooltipUsernamePrepend" placeholder="image.png"  required>
+                                    <div class="invalid-tooltip">
+                                        Please choose a unique and valid image name.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 position-relative">
+                                <label for="validationTooltipUsername" class="form-label">Tax percentage %</label>
+                                <div class="input-group has-validation">
+                                    <input type="text" class="form-control" id="tax" aria-describedby="validationTooltipUsernamePrepend" placeholder="image.png"  required>
+                                    <div class="invalid-tooltip">
+                                        Please choose a unique and valid image name.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                Finally Amount : <span id="final-amount"></span> /=
+                            </div>
+
+                            <h5>Thumbnail image</h5>
+                            <div class="col-md-4 position-relative">
+                                <label for="validationTooltipUsername" class="form-label">Img Name</label>
+                                <div class="input-group has-validation">
+                                    <span class="input-group-text" id="validationTooltipUsernamePrepend"
+                                          Img Name
+                                          image.png
+                                          State
+                                          Choose...
+                                          Zip><i class="bi bi-image-alt"></i></span>
+                                    <input type="text" class="form-control" id="thumb-img-name" aria-describedby="validationTooltipUsernamePrepend" placeholder="image.png"  required>
+                                    <div class="invalid-tooltip">
+                                        Please choose a unique and valid image name.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-5 position-relative">
+                                <label for="validationTooltip04" class="form-label">Image</label>
+                                <div class="input-group mb-3">
+                                    <input type="file" class="form-control" id="thumb-img" accept="image/*" required>
+                                    <label class="input-group-text" for="inputGroupFile02Upload"></label>
+                                </div>
+                                <img class="image-preview" alt="Selected thumbnail preview">
+                                <div class="invalid-tooltip">
+                                    Please select a valid state.
+                                </div>
+                            </div>
+
+                            <h5>Detail Image</h5>
+                            <div class="col-md-4 position-relative">
+                                <label for="validationTooltipUsername" class="form-label">Img Name 01</label>
+                                <div class="input-group has-validation">
+                                    <span class="input-group-text" id="validationTooltipUsernamePrepend"
+                                          Img Name
+                                          image.png
+                                          State
+                                          Choose...
+                                          Zip><i class="bi bi-image-alt"></i></span>
+                                    <input type="text" class="form-control" id="detail-img-name-01" aria-describedby="validationTooltipUsernamePrepend" placeholder="image.png"  required>
+                                    <div class="invalid-tooltip">
+                                        Please choose a unique and valid image name.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-5 position-relative">
+                                <label for="validationTooltip04" class="form-label">Image 01</label>
+                                <div class="input-group mb-3">
+                                    <input type="file" class="form-control" id="detail-img-01" accept="image/*" required>
+                                    <label class="input-group-text" for="inputGroupFile02Upload"></label>
+                                </div>
+                                <img class="image-preview" alt="Selected detail image 1 preview">
+                                <div class="invalid-tooltip">
+                                    Please select a valid state.
+                                </div>
+                            </div>
+                            <div class="col-md-4 position-relative">
+                                <label for="validationTooltipUsername" class="form-label">Img Name 02</label>
+                                <div class="input-group has-validation">
+                                    <span class="input-group-text" id="validationTooltipUsernamePrepend"
+                                          Img Name
+                                          image.png
+                                          State
+                                          Choose...
+                                          Zip><i class="bi bi-image-alt"></i></span>
+                                    <input type="text" class="form-control" id="detail-img-name-02" aria-describedby="validationTooltipUsernamePrepend" placeholder="image.png" required>
+                                    <div class="invalid-tooltip">
+                                        Please choose a unique and valid image name.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-5 position-relative">
+                                <label for="validationTooltip04" class="form-label">Image 02</label>
+                                <div class="input-group mb-3">
+                                    <input type="file" class="form-control" id="detail-img-02" accept="image/*" required>
+                                    <label class="input-group-text" for="inputGroupFile02Upload"></label>
+                                </div>
+                                <img class="image-preview" alt="Selected detail image 2 preview">
+                                <div class="invalid-tooltip">
+                                    Please select a valid state.
+                                </div>
+                            </div>
+
+                            <div class="submit-result">
+                                <div class="message">Success</div>
+                            </div>
+
+                            <div class="col-12">
+                                <button class="btn btn-primary" type="submit" id="update-button">Update</button>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+
+                <div class="container item-table py-3" id="items-table" role="region" aria-labelledby="items">
+                    <table class="table">
+                        <thead>
+                        <tr>
+                            <th>SKU</th>
+                            <th>Name</th>
+                            <th>Quantity</th>
+                            <th>Price</th>
+                            <th>Sold count</th>
+                        </tr>
+                        </thead>
+                        <tbody class="table-content">
+                        <tr>
+                            <td><a href="#" onclick="openItemEditForm('SKU-001')"><b>SKU-001</b></a></td>
+                            <td class="tdForName">
+                                Men's Cotton Linen Shirt Casual Long Sleeve Solid Color Fit Lapel Basic Style
+                                Breathable Button Tops Spring Autumn Shirt
+                            </td>
+                            <td>25</td>
+                            <td>2500</td>
+                            <td>2</td>
+                        </tr>
+                        <tr>
+                            <td><a href="">SKU-002</a></td>
+                            <td class="tdForName">
+                                Women's Floral Print Chiffon Maxi Dress V-Neck Short Sleeve High Waist Summer Beach Long Dress
+                            </td>
+                            <td>18</td>
+                            <td>3800</td>
+                            <td>1</td>
+                        </tr>
+                        <tr>
+                            <td><a href="">SKU-003</a></td>
+                            <td class="tdForName">
+                                Men's Slim Fit Stretch Chino Trousers Casual Flat Front Tapered Cotton Office Pants
+                            </td>
+                            <td>30</td>
+                            <td>3200</td>
+                            <td>2</td>
+                        </tr>
+                        <tr>
+                            <td><a href="">SKU-004</a></td>
+                            <td class="tdForName">
+                                Women's Pleated Midi A-Line Skirt High Waisted Elastic Band Casual Flowing Swing Skirt
+                            </td>
+                            <td>22</td>
+                            <td>2400</td>
+                            <td>1</td>
+                        </tr>
+                        <tr>
+                            <td><a href="">SKU-005</a></td>
+                            <td class="tdForName">
+                                Unisex Heavyweight Cotton Pullover Hoodie Fleece Lined Long Sleeve Casual Streetwear Sweatshirt
+                            </td>
+                            <td>40</td>
+                            <td>3500</td>
+                            <td>3</td>
+                        </tr>
+                        <tr>
+                            <td><a href="">SKU-006</a></td>
+                            <td class="tdForName">
+                                Women's Tailored Single Breasted Blazer Lapel Collar Slim Fit Formal Office Work Suit Jacket
+                            </td>
+                            <td>15</td>
+                            <td>4900</td>
+                            <td>1</td>
+                        </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+                <div class="container item-table py-3" id="thumbnails-table" role="region" aria-labelledby="thumbnails" hidden>
+                    <div class="table-responsive">
                         <table class="table">
                             <thead>
-                                <tr>
-                                    <th>Id</th>
-                                    <th>Name</th>
-                                    <th>Quantity</th>
-                                    <th>Price</th>
-                                    <th>Sold count</th>
-                                </tr>
+                            <tr>
+                                <th>SKU</th>
+                                <th>Item Name</th>
+                                <th>Row Price</th>
+                                <th>Discount %</th>
+                                <th>Calculated Price</th>
+                                <th>Reviews</th>
+                                <th>Views</th>
+                            </tr>
                             </thead>
-                            <tbody class="table-content" id="show-all-items-table-body">
-
+                            <tbody class="table-content">
+                            <tr>
+                                <td><a href="#" onclick="openItemEditForm('SKU-001'); return false;">SKU-001</a></td>
+                                <td>Men's Cotton Linen Shirt Casual Long Sleeve</td>
+                                <td>2500.00</td>
+                                <td>10%</td>
+                                <td>2250.00</td>
+                                <td>24</td>
+                                <td>842</td>
+                            </tr>
+                            <tr>
+                                <td><a href="#" onclick="openItemEditForm('SKU-002'); return false;">SKU-002</a></td>
+                                <td>Women's Floral Print Chiffon Maxi Dress</td>
+                                <td>3800.00</td>
+                                <td>15%</td>
+                                <td>3230.00</td>
+                                <td>18</td>
+                                <td>615</td>
+                            </tr>
+                            <tr>
+                                <td><a href="#" onclick="openItemEditForm('SKU-003'); return false;">SKU-003</a></td>
+                                <td>Men's Slim Fit Stretch Chino Trousers</td>
+                                <td>3200.00</td>
+                                <td>5%</td>
+                                <td>3040.00</td>
+                                <td>11</td>
+                                <td>492</td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="container item-table py-3" id="stocks-table" role="region" aria-labelledby="stocks" hidden>
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>SKU</th>
+                                <th>Units per Pack</th>
+                                <th>Units</th>
+                                <th>Discount%</th>
+                                <th>Price</th>
+                                <th>Discounted Price</th>
+                                <th>Description</th>
+                                <th>Created at</th>
+                            </tr>
+                            </thead>
+                            <tbody class="table-content">
+                            <tr>
+                                <td>STK-1001</td>
+                                <td><a href="#" onclick="openItemEditForm('SKU-001'); return false;">SKU-001</a></td>
+                                <td>5</td>
+                                <td>25</td>
+                                <td>10%</td>
+                                <td>2500.00</td>
+                                <td>2250.00</td>
+                                <td>Cotton linen shirts, sizes S-XL</td>
+                                <td>2026-12-01</td>
+                            </tr>
+                            <tr>
+                                <td>STK-1002</td>
+                                <td><a href="#" onclick="openItemEditForm('SKU-002'); return false;">SKU-002</a></td>
+                                <td>3</td>
+                                <td>18</td>
+                                <td>15%</td>
+                                <td>3800.00</td>
+                                <td>3230.00</td>
+                                <td>Floral chiffon dresses, assorted sizes</td>
+                                <td>2026-12-03</td>
+                            </tr>
+                            <tr>
+                                <td>STK-1003</td>
+                                <td><a href="#" onclick="openItemEditForm('SKU-003'); return false;">SKU-003</a></td>
+                                <td>5</td>
+                                <td>30</td>
+                                <td>5%</td>
+                                <td>3200.00</td>
+                                <td>3040.00</td>
+                                <td>Stretch chino trousers, waist sizes 30-38</td>
+                                <td>2026-12-05</td>
+                            </tr>
                             </tbody>
                         </table>
                     </div>
                 </div>
             </div>
-            
         </div>
-    </div>
 
-    <script src="/js/admin_portal/Items.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    </div>
+</div>
+
+<script src="/js/admin_portal/Items.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 </body>
 </html>

@@ -16,5 +16,19 @@ function Search(){
 }
 
 function directToDashboard() {
-    window.location.href="/index";
+    window.location.href="/";
+}
+
+function showSearchBox() {
+    event.stopPropagation();
+    let searchbox = document.getElementById("search-box")
+    if(searchbox.style.display === "none") {
+        searchbox.style.display ="block";
+        searchbox.classList.toggle("active");
+        document.getElementById("quote-flipper").style.display = "none";
+    } else {
+        searchbox.style.display ="none";
+        searchbox.classList.toggle("active");
+        document.getElementById("quote-flipper").style.display = "block";
+    }
 }

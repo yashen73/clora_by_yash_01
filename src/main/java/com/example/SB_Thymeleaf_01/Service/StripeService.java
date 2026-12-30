@@ -4,7 +4,7 @@ package com.example.SB_Thymeleaf_01.Service;
 import com.example.SB_Thymeleaf_01.Models.Availableitems;
 import com.example.SB_Thymeleaf_01.Models.ItemPaymentRequest;
 import com.example.SB_Thymeleaf_01.Models.Orders;
-import com.example.SB_Thymeleaf_01.Repositories.ItemsRepository;
+import com.example.SB_Thymeleaf_01.Repositories.AvailableItemsRepository;
 import com.stripe.param.checkout.SessionCreateParams;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -14,7 +14,7 @@ import java.util.Optional;
 @Service
 public class StripeService {
     @Autowired
-    public ItemsRepository itemrepo;
+    public AvailableItemsRepository itemrepo;
 
 
 

@@ -47,7 +47,7 @@ public class SecurityConfig {
                                 "/auth/custsignup",
                                 "/auth/AdminSignUp",
                                 "/adminChat/**",
-                                "/cust/seeCSRF",
+                                "/dev/seeCSRF",
                                 "/chat-websocket**",
                                 "/item/addProductOnTrendingItems"
                         )
@@ -87,7 +87,7 @@ public class SecurityConfig {
                                 "/cart/RemoveFromCart",
                                 "/cart/ShowCartItems",
                                 "/cart/Cart_Health",
-                                "/product/productdetail/{productid}"
+                                "/product/{sku}/productdetail"
                         )
                         .permitAll()
                         //Authorization
@@ -97,7 +97,7 @@ public class SecurityConfig {
                                 "/auth/AdminSignUp",
                                 "/auth/adminLoginCheckup",
                                 "/auth/Add_Role",
-                                "/cust/seeCSRF"
+                                "/dev/seeCSRF"
                         )
                         .permitAll()
                         //Admin portal
@@ -119,7 +119,12 @@ public class SecurityConfig {
                                 "/cust/g",
                                 "/item/showAllItems",
                                 "/item/updateAnItem",
-                                "/item/deleteAnItem"
+                                "/item/deleteAnItem",
+                                "/item/addProductsasDevops",
+                                "/item/addImagesForThumbnailAsDevops",
+                                "/item/show_item_Details.Admin",
+                                "/item/show_thumbnail_Details.Admin",
+                                "/item/show_stock_Details.Admin"
                         )
                         .permitAll()
                         //Payment Requests
@@ -135,11 +140,20 @@ public class SecurityConfig {
                                 "/images/product_detail_images/**"
                         )
                         .permitAll()
+                        //for Developers
+                        .requestMatchers(
+                                "/dev/item/addProductsasDevops",
+                                "/dev/item/addImagesForThumbnailAsDevops"
+//                                "/dev/item/addImagesForDetailsAsDevops",
+//                                "/dev/item/addingStockAsDevops"
+                        )
+                        .permitAll()
 
                         .anyRequest()
                         .authenticated()
                 )
                 .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
+
 
         return http.build();
     }

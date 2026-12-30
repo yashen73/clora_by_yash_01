@@ -22,17 +22,21 @@
     width: fit-content;
 }
 
+
 .product-item:hover {
     transition: all 0.3s ease-in;
     box-shadow: 0px 21px 44px rgba(0, 0, 0, 0.1);
 }
 
 .tab-image {
+    display: flex;
+    justify-self: center;
     width: 240px;
     height: 285px;
     padding: 0; 
     padding-bottom: none !important;
-} 
+}
+
 .add-to-cart-button {
     position: absolute;
     display: flex;

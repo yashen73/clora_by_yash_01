@@ -25,9 +25,4 @@ public class CustomerController1 {
         return  allcust;
     }
 
-    @GetMapping("/seeCSRF")
-    public CsrfToken seeCSRF(HttpServletRequest request) {
-        return (CsrfToken) request.getAttribute("_csrf");
-    }
-
 }

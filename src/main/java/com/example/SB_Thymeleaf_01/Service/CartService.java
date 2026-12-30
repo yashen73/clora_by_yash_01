@@ -7,7 +7,7 @@ import com.example.SB_Thymeleaf_01.Models.Customer;
 import com.example.SB_Thymeleaf_01.Repositories.CartItemRepo;
 import com.example.SB_Thymeleaf_01.Repositories.CartRepo;
 import com.example.SB_Thymeleaf_01.Repositories.CustomerRepository;
-import com.example.SB_Thymeleaf_01.Repositories.ItemsRepository;
+import com.example.SB_Thymeleaf_01.Repositories.AvailableItemsRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -27,7 +27,7 @@ public class CartService {
     @Autowired
     private CartRepo cartRepo;
     @Autowired
-    private ItemsRepository itemsRepository;
+    private AvailableItemsRepository itemsRepository;
 
 
 

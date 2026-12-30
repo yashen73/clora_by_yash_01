@@ -117,28 +117,26 @@ async function addtocart(itemIdforAddtoCart, itemQuantityforAddtoCart){
             ).content;
         await sleep(2000);
 
-    });
-    const result  = await repondforAddtoCart.text();
-    console.log(result);
     const repondforAddtoCart =await fetch("/cart/AddtoCart",
-    {
-        method: "POST",
-        credentials: 'include',
-        headers: {
-            "Content-Type" : "application/json",
-            "X-CSRF-TOKEN" : csrfToken
-        },
-        body: JSON.stringify({
-            product_id : itemIdforAddtoCart,
-            quantity : itemQuantityforAddtoCart
-        })
-}
+        {
+            method: "POST",
+            credentials: 'include',
+            headers: {
+                "Content-Type" : "application/json",
+                "X-CSRF-TOKEN" : csrfToken
+            },
+            body: JSON.stringify({
+                product_id : itemIdforAddtoCart,
+                quantity : itemQuantityforAddtoCart
+            })
+        });
+
+        const result  = await repondforAddtoCart.text();
+        console.log(result);
+};
 
 
-function Search(){
-    const query = document.querySelector(".search-box input").value;
-    alert("Searching for: "+query);
-}
+
 
 document.addEventListener("DOMContentLoaded", function() {
     const token = localStorage.getItem("jwt");
@@ -151,6 +149,13 @@ document.addEventListener("DOMContentLoaded", function() {
     }
 });
 
+function viewItem(sku) {
+    console.log("request to redirect view item");
+        //Redirect with ID
+        window.location.href = "/product/" + sku + "/productdetail";
+}
+
+
 fetch("/item/showAllItems")
 .then(response => response.json())
 .then(data => {
@@ -162,37 +167,38 @@ fetch("/item/showAllItems")
 
 
     data.forEach(item =>{
-
-        html += `
-                <div class="col product-item-column" id="product-item-column">
-                    <div class="product-item" onclick="viewItem(${item.item_id})">
-                        <figure>
-                            <a href="#">
-                                <span class="add-to-cart-button"><i class="bi bi-cart"></i></span>
-                                <img src="images/product_thumbnail_images/${item.item_thumbnailimg_name}.png" class="tab-image">
-                            </a>
-                        </figure>
-                        <div class="item-content-part">
-                            <span class="sku">${item.item_id}</span>
-                            <div class="desc-box description">${item.item_name}</div>
-                            <span class="discount" id="discount">10% off</span>
-                            <span class="price">Rs.<span>${item.item_price}</span>.00</span>
-                            <br>
-                            <span>
-                              <span><i class="bi bi-star-fill partial-star" style="--fill: 40%;">4.3</i></span> |
-                              <span>100+ Sold |</span>
-                              <span class="qty">${item.item_quantity}pcs</span>
-                            </span>
-                            <div class="view-item-area">
-                              <div class="p-2">View Item.</div>
+    //<img src="images/product-thumbnails/${item.item_thumbnailimg_name}" class="tab-image">
+            html += `
+                    <div class="col product-item-column" id="product-item-column">
+                        <div class="product-item" onclick="viewItem('${item.sku}')">
+                            <figure>
+                                <a href="#">
+                                    <span class="add-to-cart-button"><i class="bi bi-cart"></i></span>
+                                    <img src="/images/product-thumbnails/${item.thumbnailImgName}.png" class="tab-image">
+                                </a>
+                            </figure>
+                            <div class="item-content-part">
+                                <span class="sku">${item.sku}</span>
+                                <div class="desc-box description">${item.name}</div>
+                                <span class="discount" id="discount">${item.discount}% off</span>
+                                <span class="price">Rs.<span>${item.price}</span>.00</span>
+                                <br>
+                                <span>
+                                  <span><i class="bi bi-star-fill partial-star" style="--fill: 40%;">${item.rating}</i></span> |
+                                  <span>${item.soldcount}+ Sold |</span>
+                                  <span class="qty">${item.availablePcs}pcs</span>
+                                </span>
+                                <div class="view-item-area">
+                                  <div class="p-2">View Item.</div>
+                                </div>
                             </div>
+
+
                         </div>
-
-
                     </div>
-                </div>
-            `;
-    })
+                `;
+
+        })
     productitem.innerHTML = html;
 })
 

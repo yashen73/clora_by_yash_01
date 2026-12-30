@@ -1,32 +1,30 @@
 @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
 
+#cloracontainer {
+    display: grid;
+    justify-self: center;
+    width: 99%;
+    background-color: #023849ea;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    margin-left: 2px;
+    border-radius: 10px;
+    transform: translateY(-50px);
+    animation: slidedown 3s ease forwards;
+    box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.2);
+}
+
 #cloracontainer .cloracontainer-partition-1{
     grid-area: 1/ 1/ 2/ 5;
 }
 
 #cloracontainer .cloracontainer-partition-2{
-    grid-area: 1/ 5/ 2/ 9;
+    grid-area: 1/ 6/ 2/ 9;
 }
 
 .cloracontainer-partition-3 {
-    grid-area: 1/ 9/ 2/ 13;
-}
-
-#cloracontainer {
-    display: grid;
-    width: 100%;
-    background-color: #023849ea;
-    border-radius: 100px;
-    margin-top: 5px;
-    margin-bottom: 10px;
-    margin-left: 5px;
-    margin-right: 10px;
-    border-radius: 10px;
-    transform: translateY(-50px);
-    animation: slidedown 3s ease forwards;
-    padding: 10px;
-    box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.2);
+    grid-area: 1/ 10/ 2/ 13;
 }
 
 #iconinstrip {
@@ -114,12 +112,12 @@
     margin-top: 80px;
     font-size: 20px;
     z-index: 2;
-    transform: translateY(-30px) translateX(-150px);
+    transform: translateY(-50px) translateX(-500px);
 }
 
 .search-box-input{
     background-color: #ffffff59;
-    width: 230px;
+    width: 330px;
     padding: 5px;
     border-radius: 20px;
     z-index: 99999;

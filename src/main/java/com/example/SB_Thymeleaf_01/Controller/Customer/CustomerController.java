@@ -1,5 +1,6 @@
 package com.example.SB_Thymeleaf_01.Controller.Customer;
 
+import com.example.SB_Thymeleaf_01.DTO.ItemDetailFEDTO;
 import com.example.SB_Thymeleaf_01.Models.Availableitems;
 import com.example.SB_Thymeleaf_01.Models.Customer;
 import com.example.SB_Thymeleaf_01.Security.Remember_me;
@@ -25,7 +26,7 @@ public class CustomerController {
     @Autowired
     private RegisterCustomer registercustomer;
     @Autowired
-    private ItemsService findAnyItem;
+    private ItemsService itemsService;
     @Autowired
     private CartService serviceforCart;
     @Autowired
@@ -37,7 +38,7 @@ public class CustomerController {
 
     @RequestMapping("/")
     public ModelAndView index(HttpServletResponse response){
-        System.out.println("index page is calling...");
+        System.out.println("\n\n<<< CUSTOMER CONTROLLER >>> index page is calling...");
         String remember_me_token = rememberMe.generateOpaqueToken();
         Cookie cookie = new Cookie("remember_me", remember_me_token);
         cookie.setPath("/");
@@ -59,7 +60,7 @@ public class CustomerController {
 
     @PostMapping("/signup")
     public String save(@ModelAttribute Customer customer, Model model, RedirectAttributes redirectAttributes){
-        System.out.println("sign up is called  . . . .");
+        System.out.println("\n\n<<< CUSTOMER CONTROLLER >>> signup is called  . . . .");
         String regsitrationResult =registercustomer.register(customer);
 
         if(regsitrationResult == "Email already exists"){
@@ -85,18 +86,19 @@ public class CustomerController {
 
     @RequestMapping("/CustomerLogin")
     public String CustomerLogin(){
-        System.out.println("Customer login is loaded ...");
+        System.out.println("\n\n<<< CUSTOMER CONTROLLER >>> Customer login is loaded ...");
         return "CustomerLogin";
     }
 
 
-    @GetMapping("/product/productdetail/{productid}")
-    public String getProductdetail(@PathVariable Long productid, Model model){
-        System.out.println("product detail method in product controller is called...");
+    @GetMapping("/product/{sku}/productdetail")
+    public String getProductdetail(@PathVariable String sku, Model model){
+        System.out.println("\n\n<<< CUSTOMER CONTROLLER >>> product detail method in product controller is called...");
 
         try{
-            Availableitems item = findAnyItem.findSpecificItem(productid);
-            model.addAttribute("item",item);
+            ItemDetailFEDTO item = itemsService.findDetailsForCustomer(sku);
+            model.addAttribute("item", item);
+
             return "ProductDetails";
         }catch(RuntimeException e) {
             e.printStackTrace();

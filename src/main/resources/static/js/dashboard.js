@@ -5,7 +5,8 @@
             speed: 1500,
 
                         autoplay: {
-                            delay:3000,
+                            delay:8000,
+
                         },
 
                         pagination: {
@@ -43,18 +44,6 @@
     initSwiper();
 })(jQuery);
 
-function showSearchBox() {
-    event.stopPropagation();
-    let searchbox = document.getElementById("search-box")
-    if(searchbox.style.display === "none") {
-        searchbox.style.display ="block";
-        searchbox.classList.toggle("active");
-    } else {
-        searchbox.style.display ="none";
-        searchbox.classList.toggle("active");
-    }
-}
-
 document.addEventListener("click", function(event) {
     const clickedInsideWindow = document.getElementById("search-box").contains(event.target);
     let searchbox = document.getElementById("search-box")
@@ -62,13 +51,19 @@ document.addEventListener("click", function(event) {
         searchbox.classList.toggle("active");
         searchbox.style.display = "none";
     }
-
 });
 
 function Search(){
     const query = document.querySelector(".search-box input").value;
     alert("Searching for: "+query);
 }
+
+function viewItem(sku) {
+    console.log("request to redirect view item");
+        //Redirect with ID
+        window.location.href = "/product/" + sku + "/productdetail";
+}
+
 
 
 fetch("/item/showAllItems")
@@ -85,23 +80,23 @@ fetch("/item/showAllItems")
 //<img src="images/product-thumbnails/${item.item_thumbnailimg_name}" class="tab-image">
         html += `
                 <div class="col product-item-column" id="product-item-column">
-                    <div class="product-item" onclick="viewItem(${item.item_id})">
+                    <div class="product-item" onclick="viewItem('${item.sku}')">
                         <figure>
                             <a href="#">
                                 <span class="add-to-cart-button"><i class="bi bi-cart"></i></span>
-                                <img src="images/product_thumbnail_images/${item.item_thumbnailimg_name}.png" class="tab-image">
+                                <img src="images/product-thumbnails/${item.thumbnailImgName}.png" class="tab-image">
                             </a>
                         </figure>
                         <div class="item-content-part">
-                            <span class="sku">${item.item_id}</span>
-                            <div class="desc-box description">${item.item_name}</div>
-                            <span class="discount" id="discount">10% off</span>
-                            <span class="price">Rs.<span>${item.item_price}</span>.00</span>
+                            <span class="sku">${item.sku}</span>
+                            <div class="desc-box description">${item.name}</div>
+                            <span class="discount" id="discount">${item.discount}% off</span>
+                            <span class="price">Rs.<span>${item.price}</span>.00</span>
                             <br>
                             <span>
-                              <span><i class="bi bi-star-fill partial-star" style="--fill: 40%;">4.3</i></span> |
-                              <span>100+ Sold |</span>
-                              <span class="qty">${item.item_quantity}pcs</span>
+                              <span><i class="bi bi-star-fill partial-star" style="--fill: 40%;">${item.rating}</i></span> |
+                              <span>${item.soldcount}+ Sold |</span>
+                              <span class="qty">${item.availablePcs}pcs</span>
                             </span>
                             <div class="view-item-area">
                               <div class="p-2">View Item.</div>
@@ -117,10 +112,6 @@ fetch("/item/showAllItems")
     productitem.innerHTML = html;
 })
 
-function viewItem(id) {
-        //Redirect with ID
-        window.location.href = "product/productdetail/" +id;
-}
 
 document.addEventListener("DOMContentLoaded", function() {
     const token = localStorage.getItem("jwt");

@@ -1,0 +1,179 @@
+
+/* Chat Component CSS */
+.chat-section {
+    pointer-events: none;
+}
+
+.chat-box {
+    display: flex;
+    position: fixed;
+    justify-content: flex-end;
+    right: 15px;
+    bottom: 100px;
+    height: 350px;
+    margin-right: 100px;
+    z-index: 99999;
+}
+
+.chat-widget {
+    display: none;
+    background-color: #f9ffff;
+    width: 300px;
+    height: 100%;
+    border-radius: 10px;
+    flex-direction: column;
+    word-break: break-all;
+    overflow-x:hidden;
+    overflow-y: hidden;
+    pointer-events: auto;
+}
+
+.secondery-area {
+    height: 250px;
+    display: block;
+    flex: 1;
+    margin-top: 59px;
+    margin-bottom: 50px;
+    overflow-y: scroll;
+}
+
+.chat-header {
+    display: block;
+    position:fixed;
+    border-radius: 5px;
+    background-color: #94cbff;
+    padding: 10px;
+    width: 300px;
+    font-size: 20px;
+    font-weight: 600;
+    justify-items: center;
+}
+
+.free-space {
+    display: flex;
+    justify-content: center;
+}
+
+.bi.bi-rocket {
+    margin-top: 60px;
+    font-size: 70px;
+    animation: slideup 4s ease;
+}
+
+.bi.bi-patch-question {
+    font-size: 25px;
+    left: 10px;
+}
+
+.message-content {
+    padding: 10px;
+    width: 100%;
+}
+
+.admin-message, .customer-message{
+    margin-top: 5px;
+    padding: 5px;
+    max-width: 250px;
+    border-radius: 10px;
+}
+
+.admin-message {
+    margin-left: 5px;
+    justify-self: baseline;
+    background-color: #02e2ff;
+}
+
+.customer-message {
+    margin-right: 5px;
+    justify-self: end;
+    background-color: #84ff01;
+}
+
+.loginbeforeMsg {
+    display: none;
+    align-self: center;
+    justify-self: center;
+}
+
+.typing-indicator {
+    display: none;
+    background: none !important;
+    font-size: 16px;
+    margin-left: 5px;
+    bottom: 3px;
+}
+
+.chat-input {
+    position: fixed;
+    width: 300px;
+    justify-self: center;
+    align-self: end;
+    padding: 2px;
+    bottom: 100px;
+    gap: 2px;
+    margin-bottom: 4px;
+    background:none;
+}
+
+#messageInput {
+    border: none;
+    height: 30px;
+    width: 250px;
+    padding: 3px;
+    font-weight: 600;
+    background-color:#d9d8d8;
+    border-radius: 8px;
+    margin-left: 5px;
+}
+
+#messageInput:focus {
+    background-color:#f4f2f2;
+}
+
+.bi.bi-send {
+    background: none;
+    font-size: 20px;
+    font-weight: 900;
+}
+
+.chat-toggle {
+    z-index: 99999;
+}
+
+.chat-icon-space {
+    display:flex;
+    position: fixed;
+    width: 100%;
+    justify-content:flex-end;
+    align-self: end;
+    bottom: 30px;
+}
+
+.chat-icon {
+    position: fixed;
+    justify-self: center;
+    font-size: 40px;
+    color: #000000;
+    background-color: #dfdede;
+    right: 40px;
+    bottom: 30px;
+    padding: 10px;
+    border-radius: 20px;
+    z-index: 99999;
+    pointer-events: auto;
+}
+
+@media screen and (max-width:1140px) {
+
+.chat-box {
+    display: flex;
+    position: fixed;
+    z-index: 1000;
+    justify-content: flex-end;
+    right: 20px;
+    bottom: 10px;
+    height: 350px;
+    margin-right: 110px;
+    }
+}
+/*   ..............................   */
