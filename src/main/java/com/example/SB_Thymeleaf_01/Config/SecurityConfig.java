@@ -145,6 +145,7 @@ public class SecurityConfig {
                                 "/dev/item/addProductsasDevops",
                                 "/dev/item/addImagesForThumbnailAsDevops",
                                 "/dev/item/addImagesForDetailsAsDevops",
+                                "/dev/item/addImagesForThumbnailAsDevops",
                                 "/dev/item/addingStockAsDevops"
                         )
                         .permitAll()
